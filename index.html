@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171323">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>천사들도 살펴보기를 원하는 것 · v3.8</title>
+<title>천사들도 살펴보기를 원하는 것 · v3.8.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@700;800&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,7 +78,7 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}body{min-height:10
 
 
 #mobileSkip{font-size:12px;min-height:40px;padding:5px 10px;border-radius:8px;width:100%;max-width:140px}#mobileSkip[hidden]{display:none!important}
-/* v3.8 · 지나온 대화, 여정 기록 칸은 이제 쓰지 않아요 */
+/* v3.8.1 · 지나온 대화, 여정 기록 칸은 이제 쓰지 않아요 */
 #dialogHistory,#journal{display:none!important}
 /* v3.6 · 휴대폰에서는 키보드 안내를 숨겨요 */
 body.touchUI .kbOnly{display:none}
@@ -147,7 +147,7 @@ html,body{overscroll-behavior:none}
 </head>
 <body>
 <header>
-  <span class="edition">SCRIPTURE GALLERY · DEMO v3.8 · MOBILE EDITION</span>
+  <span class="edition">SCRIPTURE GALLERY · DEMO v3.8.1 · MOBILE EDITION</span>
   <h1>천사들도 살펴보기를 원하는 것</h1>
   <p>베드로전서 1:12 · 갤러리 체험판 — 기록의 방 · 성경 이야기 전시실 액자 24개</p>
 </header>
@@ -187,6 +187,12 @@ html,body{overscroll-behavior:none}
 </section>
 <footer>성경 장절을 바탕으로 풀어 쓴 대사와 창작 대사가 함께 등장합니다. 장절 표기는 관련 본문을 안내하며, 성경 직인용을 뜻하지 않습니다.</footer>
 
+<script>
+(function(){var shown=0;function show(t){try{if(shown>4)return;shown++;var b=document.getElementById('errBox');if(!b){b=document.createElement('div');b.id='errBox';b.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d0d;color:#fff;font:14px/1.4 sans-serif;padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all');(document.body||document.documentElement).appendChild(b);b.textContent='문제가 생겼어요. 이 화면을 캡처해서 보내 주세요.\n'+navigator.userAgent}b.textContent+='\n• '+t}catch(e){}}
+window.addEventListener('error',function(e){show((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('promise: '+(r&&r.message||r))});
+window.__showErr=show;})();
+</script>
 <script>
 (function(){
 if(!Object.fromEntries)Object.fromEntries=function(it){var o={};Array.prototype.forEach.call(Array.from(it),function(p){o[p[0]]=p[1]});return o};
