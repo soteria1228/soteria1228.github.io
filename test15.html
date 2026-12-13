@@ -3085,7 +3085,7 @@ var _a;
     const a = KM[e.code];
     if (a) held[a] = false;
   });
-  const touchQuery = matchMedia("(any-pointer:coarse), (max-width:700px)");
+  const touchQuery = matchMedia("(min-width:1px)");
   let mobileUI = touchQuery.matches, joyId = null, jx = 0, jy = 0, touchUsed = false;
   const KB = (d, m) => mobileUI ? m : d;
   const TOUCH_WORDS = [["방향키 또는 조이스틱으로", "조이스틱으로"], ["쓰러진 사람 곁에서 Z를 꾹 누르면", "쓰러진 사람 곁에서 돕기 버튼을 꾹 누르면"], ["방향키 이동 · Z 빛의 검 · X 빛의 파동(충전되면 사용)", "조이스틱으로 이동 · 공격 버튼으로 빛의 검 · 빛의 파동 버튼(충전되면 사용)"], ["X 빛의 파동으로 둘러싼 그림자를", "빛의 파동 버튼으로 둘러싼 그림자를"], ["그 사자 쪽 방향키를 누르세요.\n위쪽 사자 ↑ · 왼쪽 ← · 오른쪽 → (모바일: 아래쪽 화살표 버튼 또는 화면의 해당 방향을 탭)", "그 사자 쪽 버튼을 누르세요.\n아래 버튼 ← 왼쪽 사자 · ↑ 위쪽(가운데) 사자 · → 오른쪽 사자"]];
