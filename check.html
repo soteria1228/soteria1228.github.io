@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아이패드 점검</title>
+<style>body{background:#fff;color:#111;font:16px/1.5 sans-serif;margin:12px}h1{font-size:20px;margin:0 0 6px}#out{white-space:pre-wrap;font:14px/1.45 monospace;background:#f3f3f3;padding:10px;border-radius:8px}canvas{border:1px solid #999;margin:4px;vertical-align:top}iframe{width:100%;height:340px;border:2px solid #333;margin-top:8px}</style></head>
+<body><h1>아이패드 점검 화면</h1><div>5초쯤 기다렸다가 이 화면 전체를 캡처해서 보내 주세요.</div>
+<div id="cv"></div><div id="out">점검 중...</div>
+<iframe id="f" src="index.html?check=1"></iframe>
+<script>
+var L=[];function log(s){L.push(s);document.getElementById('out').textContent=L.join('\n')}
+window.onerror=function(m,u,l,c){log('ERR '+m+' @'+l+':'+c)};
+log('UA: '+navigator.userAgent);
+log('화면 '+screen.width+'x'+screen.height+' 창 '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio);
+function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;c.style.width='96px';document.getElementById('cv').appendChild(c);return c}
+function px(c,x,y){try{var d=c.getContext('2d').getImageData(x,y,1,1).data;return d[0]+','+d[1]+','+d[2]+','+d[3]}catch(e){return 'read-err '+e.message}}
+try{var a=mk(64,64),x=a.getContext('2d');x.fillStyle='#f00';x.fillRect(0,0,64,64);log('1 기본 그리기: '+px(a,32,32))}catch(e){log('1 ERR '+e.message)}
+try{var o=document.createElement('canvas');o.width=320;o.height=180;var ox=o.getContext('2d');ox.fillStyle='#0a0';ox.fillRect(0,0,320,180);
+var b=mk(1280,720),bx=b.getContext('2d');bx.imageSmoothingEnabled=false;bx.drawImage(o,0,0,1280,720);log('2 큰 캔버스 확대: '+px(b,640,360))}catch(e){log('2 ERR '+e.message)}
+try{var s=mk(1280,720),sx=s.getContext('2d');sx.shadowBlur=30;sx.shadowColor='#ff0';sx.fillStyle='#00f';sx.fillRect(400,200,400,300);log('3 그림자 효과: '+px(s,600,350))}catch(e){log('3 ERR '+e.message)}
+try{var t=mk(300,80),tx=t.getContext('2d');tx.fillStyle='#000';tx.font='800 40px "Nanum Gothic",sans-serif';tx.fillText('가나다',10,55);log('4 글자: '+tx.measureText('가나다').width.toFixed(1))}catch(e){log('4 ERR '+e.message)}
+try{var AC=window.AudioContext||window.webkitAudioContext;log('5 소리: '+(AC?'있음':'없음'))}catch(e){log('5 ERR '+e.message)}
+var n=0,t0=Date.now();function f(){n++;if(Date.now()-t0<1000)requestAnimationFrame(f);else log('6 초당 화면 갱신: '+n)}requestAnimationFrame(f);
+setTimeout(function(){var fr=document.getElementById('f');try{var w=fr.contentWindow,d=fr.contentDocument;
+log('7 게임 제목: '+d.title);var gm=w.__game;log('8 게임 상태: '+(gm?('장면 '+(gm.G&&gm.G.scene&&(gm.G.scene.label||gm.G.scene.name)||'?')):'게임 없음'));
+var c=d.getElementById('c');log('9 게임 캔버스: '+(c?c.width+'x'+c.height+' 보이는 크기 '+c.clientWidth+'x'+c.clientHeight+' 가운데 '+px(c,c.width/2,c.height/2)+' 위쪽 '+px(c,c.width/2,100):'없음'));
+var eb=d.getElementById('errBox');log('10 게임 오류: '+(eb?eb.textContent:'없음'));
+log('11 touchUI: '+d.body.className)}catch(e){log('7 ERR '+e.message)}},4500);
+</script></body></html>
